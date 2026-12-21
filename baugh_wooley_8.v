@@ -1,0 +1,149 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 19.12.2026 07:21:16
+// Design Name: 
+// Module Name: baugh_wooley_8
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+module baugh_wooley_8(s,x,y);
+output [15:0]s;
+input signed[7:0]x,y;
+wire[42:1]sum;
+wire[55:0]c;
+wire[63:1]p;
+wire unused_cout;
+assign s[0]=(x[0]&y[0]);
+assign p[1]=(x[1]&y[0]);
+assign p[2]=x[2]&y[0];
+assign p[3]=x[3]&y[0];
+assign p[4]=x[4]&y[0];
+assign p[5]=x[5]&y[0];
+assign p[6]=x[6]&y[0];
+assign p[7]=~(x[7]&y[0]);
+assign p[8]=x[0]&y[1];
+assign p[9]=x[1]&y[1];
+assign p[10]=x[2]&y[1];
+assign p[11]=x[3]&y[1];
+assign p[12]=x[4]&y[1];
+assign p[13]=x[5]&y[1];
+assign p[14]=x[6]&y[1];
+assign p[15]=~(x[7]&y[1]);
+assign p[16]=x[0]&y[2];
+assign p[17]=x[1]&y[2];
+assign p[18]=x[2]&y[2];
+assign p[19]=x[3]&y[2];
+assign p[20]=x[4]&y[2];
+assign p[21]=x[5]&y[2];
+assign p[22]=x[6]&y[2];
+assign p[23]=~(x[7]&y[2]);
+assign p[24]=x[0]&y[3];
+assign p[25]=x[1]&y[3];
+assign p[26]=x[2]&y[3];
+assign p[27]=x[3]&y[3];
+assign p[28]=x[4]&y[3];
+assign p[29]=x[5]&y[3];
+assign p[30]=x[6]&y[3];
+assign p[31]=~(x[7]&y[3]);
+assign p[32]=x[0]&y[4];
+assign p[33]=x[1]&y[4];
+assign p[34]=x[2]&y[4];
+assign p[35]=x[3]&y[4];
+assign p[36]=x[4]&y[4];
+assign p[37]=x[5]&y[4];
+assign p[38]=x[6]&y[4];
+assign p[39]=~(x[7]&y[4]);
+assign p[40]=x[0]&y[5];
+assign p[41]=x[1]&y[5];
+assign p[42]=x[2]&y[5];
+assign p[43]=x[3]&y[5];
+assign p[44]=x[4]&y[5];
+assign p[45]=x[5]&y[5];
+assign p[46]=x[6]&y[5];
+assign p[47]=~(x[7]&y[5]);
+assign p[48]=x[0]&y[6];
+assign p[49]=x[1]&y[6];
+assign p[50]=x[2]&y[6];
+assign p[51]=x[3]&y[6];
+assign p[52]=x[4]&y[6];
+assign p[53]=x[5]&y[6];
+assign p[54]=x[6]&y[6];
+assign p[55]=~(x[7]&y[6]);
+assign p[56]=~(x[0]&y[7]);
+assign p[57]=~(x[1]&y[7]);
+assign p[58]=~(x[2]&y[7]);
+assign p[59]=~(x[3]&y[7]);
+assign p[60]=~(x[4]&y[7]);
+assign p[61]=~(x[5]&y[7]);
+assign p[62]=~(x[6]&y[7]);
+assign p[63]=x[7]&y[7];
+ha ha1(s[1],c[0],p[1],p[8]);
+ha ha2(sum[1],c[1],p[2],p[9]);
+ha ha3(sum[2],c[2],p[3],p[10]);
+ha ha4(sum[3],c[3],p[4],p[11]);
+ha ha5(sum[4],c[4],p[5],p[12]);
+ha ha6(sum[5],c[5],p[6],p[13]);
+ha ha7(sum[6],c[6],p[7],p[14]);
+fa fa1(s[2],c[7],p[16],c[0],c[1]);
+fa fa2(sum[7],c[8],p[17],sum[1],c[2]);
+fa fa3(sum[8],c[9],p[18],sum[2],c[3]);
+fa fa4(sum[9],c[10],p[19],sum[3],c[4]);
+fa fa5(sum[10],c[11],p[20],sum[4],c[5]);
+fa fa6(sum[11],c[12],p[21],sum[5],c[6]);
+fa fa7(sum[12],c[13],p[22],sum[6],p[15]);
+fa fa8(s[3],c[14],p[24],c[7],c[8]);
+fa fa9(sum[13],c[15],p[25],sum[7],c[9]);
+fa fa10(sum[14],c[16],p[26],sum[8],c[10]);
+fa fa11(sum[15],c[17],p[27],sum[9],c[11]);
+fa fa12(sum[16],c[18],p[28],sum[10],c[12]);
+fa fa13(sum[17],c[19],p[29],sum[11],c[13]);
+fa fa14(sum[18],c[20],p[30],sum[12],p[23]);
+fa fa15(s[4],c[21],p[32],c[14],c[15]);
+fa fa16(sum[19],c[22],p[33],sum[13],c[16]);
+fa fa17(sum[20],c[23],p[34],sum[14],c[17]);
+fa fa18(sum[21],c[24],p[35],sum[15],c[18]);
+fa fa19(sum[22],c[25],p[36],sum[16],c[19]);
+fa fa20(sum[23],c[26],p[37],sum[17],c[20]);
+fa fa21(sum[24],c[27],p[38],sum[18],p[23]);
+fa fa22(s[5],c[28],p[40],c[21],c[22]);
+fa fa23(sum[25],c[29],p[41],sum[19],c[23]);
+fa fa24(sum[26],c[30],p[42],sum[20],c[24]);
+fa fa25(sum[27],c[31],p[43],sum[21],c[25]);
+fa fa26(sum[28],c[32],p[44],sum[22],c[26]);
+fa fa27(sum[29],c[33],p[45],sum[23],c[27]);
+fa fa28(sum[30],c[34],p[46],sum[24],p[39]);
+fa fa29(s[6],c[35],p[48],c[28],c[29]);
+fa fa30(sum[31],c[36],p[49],sum[25],c[30]);
+fa fa31(sum[32],c[37],p[50],sum[26],c[31]);
+fa fa32(sum[33],c[38],p[51],sum[27],c[32]);
+fa fa33(sum[34],c[39],p[52],sum[28],c[33]);
+fa fa34(sum[35],c[40],p[53],sum[29],c[34]);
+fa fa35(sum[36],c[41],p[54],sum[30],p[47]);
+fa fa36(s[7],c[42],p[56],c[35],c[36]);
+fa fa37(sum[37],c[43],p[57],sum[31],c[37]);
+fa fa38(sum[38],c[44],p[58],sum[32],c[38]);
+fa fa39(sum[39],c[45],p[59],sum[33],c[39]);
+fa fa40(sum[40],c[46],p[60],sum[34],c[40]);
+fa fa41(sum[41],c[47],p[61],sum[35],c[41]);
+fa fa42(sum[42],c[48],p[62],sum[36],p[55]);
+fa fa43(s[8],c[49],1'b1,c[42],c[43]);
+fa fa44(s[9],c[50],sum[37],c[49],c[44]);
+fa fa45(s[10],c[51],sum[38],c[50],c[45]);
+fa fa46(s[11],c[52],sum[39],c[51],c[46]);
+fa fa47(s[12],c[53],sum[40],c[52],c[47]);
+fa fa48(s[13],c[54],sum[41],c[53],c[48]);
+fa fa49(s[14],c[55],sum[42],c[54],p[63]);
+ha ha8(s[15],unused_cout,1'b1,c[55]);
+endmodule
